@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>planomy — games</title>
+  <meta name="description" content="Games by planomy on GitHub Pages" />
+  <link rel="canonical" href="https://planomy.github.io/games/" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-dim: #388bfd66;
+      --radius: 12px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 3rem);
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.35rem;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    header a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+      gap: 1.5rem;
+    }
+
+    article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    article:hover {
+      border-color: var(--accent-dim);
+      box-shadow: 0 0 0 1px var(--accent-dim);
+    }
+
+    .preview {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #010409;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .preview-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .preview-fallback kbd {
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.5rem;
+      background: var(--bg);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .card-body h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: auto;
+    }
+
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .actions a.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0d1117;
+    }
+
+    .actions a:hover {
+      filter: brightness(1.08);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Games</h1>
+      <p>
+        Live previews below.
+        <a href="https://github.com/planomy/games" rel="noopener noreferrer">Repo <code>games</code></a>
+        ·
+        <a href="https://github.com/planomy" rel="noopener noreferrer">Profile</a>
+      </p>
+    </header>
+
+    <!--
+      Repo slug = last segment of GitHub Pages URL (usually lowercase).
+      If a game 404s, rename `slug` to match the repo name on GitHub.
+    -->
+    <div class="grid" id="games"></div>
+
+    <footer>
+      Site: <a href="https://planomy.github.io/games/">planomy.github.io/games</a>
+    </footer>
+  </div>
+
+  <script>
+    const games = [
+      { title: "Draino", slug: "Draino" },
+      { title: "gridee", slug: "gridee" },
+      { title: "Mathdle", slug: "Mathdle" },
+      { title: "trails", slug: "trails" },
+      { title: "synonyms", slug: "synonyms" },
+      { title: "trellis", slug: "trellis" },
+    ];
+
+    const base = "https://planomy.github.io";
+
+    function buildCard({ title, slug }) {
+      const url = `${base}/${slug}/`;
+      const article = document.createElement("article");
+
+      const preview = document.createElement("div");
+      preview.className = "preview";
+
+      const iframe = document.createElement("iframe");
+      iframe.title = `${title} preview`;
+      iframe.setAttribute("loading", "lazy");
+      iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+      iframe.src = url;
+
+      const fallback = document.createElement("div");
+      fallback.className = "preview-fallback";
+      fallback.innerHTML =
+        "<span>Preview can’t load here (blocked or still publishing).</span>" +
+        "<span>Open the game with the button below.</span>";
+
+      iframe.addEventListener("error", () => {
+        fallback.style.display = "flex";
+      });
+
+      preview.appendChild(iframe);
+      preview.appendChild(fallback);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+      body.innerHTML = `<h2>${title}</h2>`;
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const play = document.createElement("a");
+      play.className = "primary";
+      play.href = url;
+      play.target = "_blank";
+      play.rel = "noopener noreferrer";
+      play.textContent = "Open game";
+
+      const repo = document.createElement("a");
+      repo.href = `https://github.com/planomy/${slug}`;
+      repo.target = "_blank";
+      repo.rel = "noopener noreferrer";
+      repo.textContent = "Repo";
+
+      actions.append(play, repo);
+      body.appendChild(actions);
+
+      article.append(preview, body);
+      return article;
+    }
+
+    const root = document.getElementById("games");
+    games.forEach((g) => root.appendChild(buildCard(g)));
+  </script>
+</body>
+</html>
